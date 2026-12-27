@@ -2,6 +2,16 @@
 
 Public SDK changes are recorded here. Versions are intended to follow semantic versioning once the public API contract is stabilized.
 
+## 0.2.0 — developer preview
+
+- Added ten typed, anonymous public reads for the catalog, gift media, traits, market observations, models, sales and TON activity.
+- Added field validation, source and coverage information, local pagination and optional per-client request budgets.
+- Added typed errors, shared rate-limit cooldown and bounded opt-in retries. Timers cover body reads.
+- Restricted the generic request helper to custom origins. Use named methods on VERNT.
+- Added a package allowlist and clean archive installation checks for Node.js 20, 22 and 24.
+
+**Distribution** remains source and locally packed archives pending first npm approval. The SDK requires ESM.
+
 ## 0.1.0 — early developer preview
 
 - Public JavaScript module and TypeScript declarations.

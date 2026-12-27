@@ -1,21 +1,29 @@
 {
   "name": "@vernt-app/sdk",
-  "version": "0.1.0",
-  "description": "Open VERNT developer SDK preview",
+  "version": "0.2.0",
+  "description": "Typed read-only client for VERNT Telegram Gifts, market observations and public TON activity",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vernt-app/vernt-sdk.git"
+  },
+  "bugs": { "url": "https://github.com/Vernt-app/vernt-sdk/issues" },
+  "homepage": "https://github.com/Vernt-app/vernt-sdk#readme",
+  "keywords": ["vernt", "telegram", "gifts", "ton", "typescript"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "type": "module",
+  "sideEffects": false,
   "exports": {
-    ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js"
-    }
+    ".": { "types": "./src/index.d.ts", "import": "./src/index.js" }
   },
   "types": "./src/index.d.ts",
+  "files": ["src/index.js", "src/index.d.ts", "src/contract.js", "src/transport.js", "CHANGELOG.md"],
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:pack": "node scripts/check-pack.mjs"
   },
-  "engines": {
-    "node": ">=20"
-  },
-  "license": "MIT"
+  "engines": { "node": ">=20" },
+  "devDependencies": { "typescript": "5.9.3" }
 }
