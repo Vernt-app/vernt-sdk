@@ -10,16 +10,15 @@
 
 Requires Node.js 20+ and ESM. The SDK has no runtime dependencies. The source and examples are MIT licensed. Service data and media have separate terms.
 
-Check the [release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) for verified distribution channels and checksums. Once the npm distribution is listed there, install the exact version with `npm install --save-exact @vernt-app/sdk@0.2.0`. The GitHub archive can be installed directly with the commands below.
-
-## Quick start
+Install [@vernt-app/sdk 0.2.0 from npm](https://www.npmjs.com/package/@vernt-app/sdk/v/0.2.0) in an existing project.
 
 ```bash
-mkdir vernt-demo
-cd vernt-demo
-npm init -y
-npm install --ignore-scripts https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
+npm install --save-exact @vernt-app/sdk@0.2.0
 ```
+
+The [GitHub archive](https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz) contains the same package. Compare `npm view @vernt-app/sdk@0.2.0 dist.integrity` with the SHA-512 in the [release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0).
+
+## Quick start
 
 Save as `catalog.mjs`, then run `node catalog.mjs`. This makes one public read. See the [offline walkthrough](https://github.com/Vernt-app/vernt-docs/blob/main/guides/developer-quickstart.md) for a synthetic alternative.
 
