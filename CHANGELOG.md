@@ -14,4 +14,6 @@ Public SDK changes are recorded here. Versions are intended to follow semantic v
 
 ## Unreleased
 
+- Document local-checkout installation, repeatable version selection, and an offline TypeScript consumer example. Test the SDK through its public package export.
+
 See [public roadmap](https://github.com/Vernt-app/vernt-docs/blob/main/ROADMAP.md) and [SDK issues](https://github.com/Vernt-app/vernt-sdk/issues).

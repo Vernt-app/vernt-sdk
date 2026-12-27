@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createClient, giftCollectionUrl, HttpError } from '../src/index.js';
+import { createClient, giftCollectionUrl, HttpError } from '@vernt-app/sdk';
 const origin = 'https://demo.invalid';
 const mock = async () => Response.json({items: []});
 

@@ -35,6 +35,67 @@ console.log(await client.get('/demo/collections'));
 
 For real API integration, use only routes, permissions and authentication documented by the official VERNT developer interface. This preview intentionally provides no credential-management functionality and does not perform payments or writes.
 
+## Install from a local checkout
+
+The preview declares Node.js 20 or newer in `package.json`. To use its public
+package exports in an application, clone the repository beside your project and
+install from that checkout (rather than from the npm registry):
+
+```bash
+git clone https://github.com/Vernt-app/vernt-sdk.git
+mkdir vernt-preview-consumer && cd vernt-preview-consumer
+npm init -y
+npm install ../vernt-sdk
+```
+
+For a repeatable install, record the SDK checkout's Git commit
+(`git -C ../vernt-sdk rev-parse HEAD`) with your project. The local dependency
+points at the checkout, not at an immutable published version. The current
+preview is 0.1.0; compare [CHANGELOG.md](CHANGELOG.md) before updating and
+expect the API to evolve before its public contract is stabilized.
+
+### TypeScript (offline example)
+
+Save this as `example.mts` in your consumer project. The `.mts` extension uses
+ES modules regardless of the consumer's package type. Package imports resolve
+the bundled TypeScript declarations automatically:
+
+```ts
+import { createClient, giftCollectionUrl } from '@vernt-app/sdk';
+
+interface CollectionResponse {
+  items: string[];
+}
+
+const client = createClient({
+  baseUrl: 'https://demo.invalid',
+  fetchImpl: async () => Response.json({ items: ['sample'] }),
+});
+
+const response = await client.get<CollectionResponse>('/demo/collections');
+console.log(giftCollectionUrl('creamybowl'));
+console.log(response.items);
+```
+
+Check and compile the example with TypeScript, then run it with Node.js:
+
+```bash
+npm install --save-dev typescript
+npx tsc --strict --target ES2022 --module NodeNext example.mts
+node example.mjs
+```
+
+Expected output:
+
+```text
+https://vernt.app/explore/creamybowl
+[ 'sample' ]
+```
+
+The mocked Fetch implementation keeps the example offline and uses invented
+data. `get<T>()` supplies a compile-time return type, not runtime schema
+validation; use a validator for real responses and only documented public routes.
+
 ## Features
 
 - Helpers for public gift collection links.
