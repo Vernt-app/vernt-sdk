@@ -1,21 +1,17 @@
 # Public SDK release checklist
 
-This procedure covers only the independently maintained public SDK. It is not a procedure for the private VERNT product or production deployment.
+Track distribution in [issue #3](https://github.com/Vernt-app/vernt-sdk/issues/3). Version 0.2.0 targets public API v1, OpenAPI 0.3.2.
 
-The 0.2.0 release candidate uses public API v1, OpenAPI 0.3.2. Run `npm ci --ignore-scripts`, `npm test`, `npm run typecheck` and `npm run check:pack` at the candidate commit. The tests use synthetic responses and never require production credentials.
+## Verify the candidate
 
-- [x] Confirm package name, version and published API contracts against the official developer interface.
-- [x] Run offline unit and integration tests on supported Node.js versions and check TypeScript declarations.
-- [x] Verify package metadata, license, repository URLs, examples and changelog.
-- [x] Review the complete public Git history, source files and package contents for secrets, private data, proprietary code, internal routes and unlicensed assets.
-- [x] Inspect the npm tarball with `npm pack --dry-run` and check its actual file allowlist.
-- [ ] Confirm release tag matches the tested commit.
-- [ ] Acquire authorized npm scope access; preserve 2FA and prefer trusted publishing.
-- [ ] Publish to npm only after owner authorization and passing all checks. Until then keep `private: true` and do not claim package availability.
-- [ ] Only after approval, remove the publication lock in a reviewed change. Rerun the release checks against that exact revision. Inspect the final archive, verify its integrity and publish that same file with public access and npm 2FA. Never publish from PR CI.
-- [ ] Verify the installed published package in a clean environment and document supported calls.
-- [ ] Describe limitations and known issues in GitHub release notes.
+1. Review the public SDK change, license, version, repository URL, examples and changelog. Scan the source history and extracted archive for secrets and private material. Use only public contracts and synthetic fixtures.
+2. On Node.js 20, 22 and 24, run `npm ci --ignore-scripts`, `npm test`, `npm run typecheck` and `npm run check:pack`. The archive check verifies the file allowlist, package metadata, a clean offline installation and TypeScript usage.
+3. From a clean checkout of the tested commit, run `npm pack --ignore-scripts --json`. Record its SHA-512 integrity and SHA-256 checksum. Verify the archive again before distribution.
+4. Attach that exact archive to the GitHub release. Check the tag against the commit, download it anonymously and verify its checksum. List supported methods, limitations and verified installation options.
 
-Never include production credentials, private repository history, backend implementation, real private user records or deployment infrastructure. Use synthetic fixtures; review public contract and data redistribution rights separately.
+## First npm publication
 
-Track progress in [issue #3](https://github.com/Vernt-app/vernt-sdk/issues/3).
+1. Require maintainer approval and authenticated ownership of the npm scope. Check `npm whoami` and `npm org ls vernt-app --json` against `https://registry.npmjs.org/`. Stop if ownership is unconfirmed or the version already exists.
+2. Keep 2FA enabled. Never publish from PR CI. Use `npm publish ./vernt-app-sdk-0.2.0.tgz --access public --ignore-scripts --registry=https://registry.npmjs.org/` with the verified release archive.
+3. Compare `npm view @vernt-app/sdk@0.2.0 dist.integrity` with the recorded SHA-512. In a clean project install the exact version from npm, check the installed version and run the offline SDK examples.
+4. Record the npm link and verification results in the release notes and tracking issue only after these checks pass.

@@ -52,7 +52,10 @@ try {
     assert.equal(pkg.license, 'MIT');
     assert.equal(pkg.version, pack.version);
     assert.equal(pkg.types, './src/index.d.ts');
+    assert.equal(pkg.name, pack.name);
+    assert.notEqual(pkg.private, true, 'Release archive must be installable and publishable');
     assert.equal(pkg.publishConfig.access, 'public');
+    assert.equal(pkg.publishConfig.registry, 'https://registry.npmjs.org/');
     assert.deepEqual(Object.keys(pkg.dependencies ?? {}), []);
     assert.deepEqual(Object.keys(pkg.optionalDependencies ?? {}), []);
     const check = `

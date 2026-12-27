@@ -6,21 +6,19 @@
 
 [Website](https://vernt.app/) · [Documentation](https://github.com/Vernt-app/vernt-docs) · [Examples](https://github.com/Vernt-app/vernt-examples)
 
-## Developer preview 0.2.0
+## Install 0.2.0
 
-Install from source while npm publication is pending. Requires Node.js 20+ and ESM. The archive has zero runtime dependencies. The source and examples are MIT licensed. Service data and media have separate terms.
+Requires Node.js 20+ and ESM. The SDK has no runtime dependencies. The source and examples are MIT licensed. Service data and media have separate terms.
+
+Check the [release notes](https://github.com/Vernt-app/vernt-sdk/releases/tag/v0.2.0) for verified distribution channels and checksums. Once the npm distribution is listed there, install the exact version with `npm install --save-exact @vernt-app/sdk@0.2.0`. The GitHub archive can be installed directly with the commands below.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/Vernt-app/vernt-sdk.git
-cd vernt-sdk
-npm pack
-cd ..
 mkdir vernt-demo
 cd vernt-demo
 npm init -y
-npm install --ignore-scripts ../vernt-sdk/vernt-app-sdk-0.2.0.tgz
+npm install --ignore-scripts https://github.com/Vernt-app/vernt-sdk/releases/download/v0.2.0/vernt-app-sdk-0.2.0.tgz
 ```
 
 Save as `catalog.mjs`, then run `node catalog.mjs`. This makes one public read. See the [offline walkthrough](https://github.com/Vernt-app/vernt-docs/blob/main/guides/developer-quickstart.md) for a synthetic alternative.
@@ -38,8 +36,6 @@ try {
   console.error(error instanceof HttpError ? error.status : 'Catalog unavailable');
 }
 ```
-
-After the first registry release you can replace the archive install with `npm install @vernt-app/sdk`. The registry package has **not yet been published**.
 
 ## Supported reads
 
@@ -81,7 +77,7 @@ Open an issue or pull request with a minimal reproduction, synthetic fixtures an
 
 ## Build with VERNT
 
-- [Developer quick start](https://github.com/Vernt-app/vernt-docs/blob/main/guides/developer-quickstart.md) — run the offline preview.
+- [Developer quick start](https://github.com/Vernt-app/vernt-docs/blob/main/guides/developer-quickstart.md) — run the offline example.
 - [Official developer interface](https://vernt.app/developers) — authoritative source for available public API contracts, permissions and quotas.
 - [Changelog](CHANGELOG.md) · [Release checklist](RELEASE.md) · [Public roadmap](https://github.com/Vernt-app/vernt-docs/blob/main/ROADMAP.md).
 
