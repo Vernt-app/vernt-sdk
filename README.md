@@ -6,40 +6,74 @@
 
 [Website](https://vernt.app/) · [Documentation](https://github.com/Vernt-app/vernt-docs) · [Examples](https://github.com/Vernt-app/vernt-examples)
 
-## Status
+## Developer preview 0.2.0
 
-Early developer preview (0.1.0). The package is available from this repository, **not yet published on npm**. This client is not a copy of the VERNT backend and does not contain proprietary algorithms, credentials, production schemas, or private data. It does not claim that any illustrative API route is deployed.
+Install from source while npm publication is pending. Requires Node.js 20+ and ESM. The archive has zero runtime dependencies. The source and examples are MIT licensed. Service data and media have separate terms.
 
 ## Quick start
-
-Requires Node.js 20+ (or a modern JavaScript environment with Fetch and AbortSignal.timeout).
 
 ```bash
 git clone https://github.com/Vernt-app/vernt-sdk.git
 cd vernt-sdk
-npm test
+npm pack
+cd ..
+mkdir vernt-demo
+cd vernt-demo
+npm init -y
+npm install --ignore-scripts ../vernt-sdk/vernt-app-sdk-0.2.0.tgz
 ```
+
+Save as `catalog.mjs`, then run `node catalog.mjs`. This makes one public read. See the [offline walkthrough](https://github.com/Vernt-app/vernt-docs/blob/main/guides/developer-quickstart.md) for a synthetic alternative.
 
 ```js
-import { giftCollectionUrl, createClient } from './src/index.js';
+import { createClient, paginate, giftCollectionUrl, HttpError } from '@vernt-app/sdk';
 
-console.log(giftCollectionUrl('creamybowl'));
-
-// Offline demonstration: the endpoint and response are fictional.
-const client = createClient({
-  baseUrl: 'https://demo.invalid',
-  fetchImpl: async () => Response.json({ items: [] })
-});
-console.log(await client.get('/demo/collections'));
+const client = createClient({ maxRequests: 1, timeoutMs: 5000 });
+try {
+  const page = paginate(await client.listGifts(), { pageSize: 5 });
+  for (const gift of page.items) {
+    console.log(gift.name, gift.observedAt, giftCollectionUrl(gift.slug));
+  }
+} catch (error) {
+  console.error(error instanceof HttpError ? error.status : 'Catalog unavailable');
+}
 ```
 
-For real API integration, use only routes, permissions and authentication documented by the official VERNT developer interface. This preview intentionally provides no credential-management functionality and does not perform payments or writes.
+After the first registry release you can replace the archive install with `npm install @vernt-app/sdk`. The registry package has **not yet been published**.
 
-## Features
+## Supported reads
 
-- Helpers for public gift collection links.
-- Read-only JSON client with explicit HTTPS origin, same-origin paths, bounded request time, no cookies, no redirects and status errors.
-- Type declarations, zero runtime dependencies, and offline tests.
+The client targets the [public API v1](https://vernt.app/api/v1/openapi.json) on `https://vernt.app`. All ten methods use anonymous HTTPS GET with redirects and credentials disabled. There is no telemetry, background polling, payment, account or key management. Keep any credentials for other services in your server environment.
+
+| Task | Methods |
+| --- | --- |
+| Discover new gifts and upgrades | `listGifts()`, `getGift(slug)`. Check event IDs and timestamps when present. |
+| Read traits and media | `getGift(slug)` for models, symbols and backdrops. `getGiftAsset(slug, 'image')` or `'animation'` for a Blob. |
+| Look up a collection or model | `getCollection(slug)`, `getModel(slug, modelId)`. Use a returned model ID. Check partial and thin coverage. |
+| Observe prices and sales | `getMarketSnapshot()`, `getPriceHistory(slug)`, `getMarketActivity('24h')`. A floor is an asking price. A sale is a distinct observation. |
+| Read public TON activity | `getWalletActivity(address)`, `getTransactions(address)`. Defaults to mainnet. Pass `{ network: 'testnet' }` as a second argument for testnet. |
+
+TypeScript declarations include nullable fields and decimal strings. Import types directly, for example `import type { Gift, MarketActivity } from '@vernt-app/sdk'`. Missing observations stay missing. A 404 for a gift can reflect different catalog and market coverage. Wallet coverage is bounded and does not establish identity or safety. Transaction results include up to 20 entries.
+
+`paginate(array, { page, pageSize })` slices a returned array locally. There is no documented cursor input for these methods. The SDK does not retrieve a complete archive or subscribe to events.
+
+## Request policy
+
+- Reuse one client. Each attempt counts against `maxRequests` when configured. No service quota is assumed. Per-attempt timeout defaults to 10 seconds and is capped at 30.
+- Retries default to zero. Set `maxRetries` to 1 or 2 for HTTP 429, 502, 503 and 504. The client stops on a 429 without a usable Retry-After. If the required wait exceeds five seconds, it returns the error to the caller. A rate limit pauses other attempts on the same client.
+- Handle `HttpError.status`, optional `retryAfterMs`, `QuotaError`, `TimeoutError`, `NetworkError` and `ResponseError`. Do not log addresses or raw responses.
+- The legacy generic `get` helper is for your own explicit HTTPS origin only. Use named functions for VERNT. Inject `fetchImpl` for offline tests. See [field and error reference](https://github.com/Vernt-app/vernt-docs/blob/main/guides/public-api.md).
+
+## Verify from source
+
+```bash
+npm ci --ignore-scripts
+npm test
+npm run typecheck
+npm run check:pack
+```
+
+The package check compares dry-run and actual files, validates the extracted bytes, installs the local archive offline and checks JavaScript and TypeScript consumers.
 
 ## Contributing
 
